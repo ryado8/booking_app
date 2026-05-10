@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookings</title>
+  <style>
+    html {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .registration {
+      background-color: lightgray;
+    }
+
+    .registration label {
+      display: block;
+      margin: 3px;
+    }
+
+    .registration input {
+      display: inline;
+    }
+
+    .registration.hide {
+      display: none;
+    }
+
+    .registration.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h1>Schedules</h1>
+
+  <form method="POST" action="/api/bookings" id="booking">
+    <label for="schedule">
+      Please select one schedule
+      <select name="id" id="schedule"></select>
+    </label>
+    <div class="email-row">
+      <label for="student_email">
+        Email:
+        <input type="email" name="student_email" id="student_email">
+      </label>
+      <button type="submit">Submit</button>
+    </div>
+  </form>
+
+  <div class="registration">
+    <h1>Please provide new student details</h1>
+    <form method="POST" action="/api/students" id="registration">
+      <label for="email">
+        Email:
+        <input type="email" name="email" id="email">
+      </label>
+      <label for="name">
+        Name:
+        <input type="text" name="name" id="name">
+      </label>
+      <label for="booking_sequence">
+        Booking Sequence:
+        <input type="text" name="booking_sequence" id="booking_sequence">
+      </label>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+  <script src="javascripts/bookings.js"></script>
+</body>
+</html>
